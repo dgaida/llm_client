@@ -4645,97 +4645,131 @@
 <span class="normal"><a href="#__codelineno-0-1000">1000</a></span>
 <span class="normal"><a href="#__codelineno-0-1001">1001</a></span>
 <span class="normal"><a href="#__codelineno-0-1002">1002</a></span>
-<span class="normal"><a href="#__codelineno-0-1003">1003</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-913" name="__codelineno-0-913"></a><span class="k">class</span><span class="w"> </span><span class="nc">AsyncKIConnectProvider</span><span class="p">(</span><span class="n">BaseProvider</span><span class="p">,</span> <span class="n">AsyncProviderMixin</span><span class="p">):</span>
+<span class="normal"><a href="#__codelineno-0-1003">1003</a></span>
+<span class="normal"><a href="#__codelineno-0-1004">1004</a></span>
+<span class="normal"><a href="#__codelineno-0-1005">1005</a></span>
+<span class="normal"><a href="#__codelineno-0-1006">1006</a></span>
+<span class="normal"><a href="#__codelineno-0-1007">1007</a></span>
+<span class="normal"><a href="#__codelineno-0-1008">1008</a></span>
+<span class="normal"><a href="#__codelineno-0-1009">1009</a></span>
+<span class="normal"><a href="#__codelineno-0-1010">1010</a></span>
+<span class="normal"><a href="#__codelineno-0-1011">1011</a></span>
+<span class="normal"><a href="#__codelineno-0-1012">1012</a></span>
+<span class="normal"><a href="#__codelineno-0-1013">1013</a></span>
+<span class="normal"><a href="#__codelineno-0-1014">1014</a></span>
+<span class="normal"><a href="#__codelineno-0-1015">1015</a></span>
+<span class="normal"><a href="#__codelineno-0-1016">1016</a></span>
+<span class="normal"><a href="#__codelineno-0-1017">1017</a></span>
+<span class="normal"><a href="#__codelineno-0-1018">1018</a></span>
+<span class="normal"><a href="#__codelineno-0-1019">1019</a></span>
+<span class="normal"><a href="#__codelineno-0-1020">1020</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-913" name="__codelineno-0-913"></a><span class="k">class</span><span class="w"> </span><span class="nc">AsyncKIConnectProvider</span><span class="p">(</span><span class="n">BaseProvider</span><span class="p">,</span> <span class="n">AsyncProviderMixin</span><span class="p">):</span>
 <a id="__codelineno-0-914" name="__codelineno-0-914"></a><span class="w">    </span><span class="sd">"""Async KI Connect provider via OpenAI compatibility mode."""</span>
 <a id="__codelineno-0-915" name="__codelineno-0-915"></a>
-<a id="__codelineno-0-916" name="__codelineno-0-916"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_initialize_client</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-0-917" name="__codelineno-0-917"></a><span class="w">        </span><span class="sd">"""Initialize async KI Connect client using OpenAI compatibility."""</span>
-<a id="__codelineno-0-918" name="__codelineno-0-918"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_available</span><span class="p">():</span>
-<a id="__codelineno-0-919" name="__codelineno-0-919"></a>            <span class="k">raise</span> <span class="n">ProviderNotAvailableError</span><span class="p">(</span><span class="s2">"kiconnect"</span><span class="p">,</span> <span class="s2">"openai"</span><span class="p">)</span>
-<a id="__codelineno-0-920" name="__codelineno-0-920"></a>
-<a id="__codelineno-0-921" name="__codelineno-0-921"></a>        <span class="n">api_key</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"api_key"</span><span class="p">)</span>
-<a id="__codelineno-0-922" name="__codelineno-0-922"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">api_key</span><span class="p">:</span>
-<a id="__codelineno-0-923" name="__codelineno-0-923"></a>            <span class="k">raise</span> <span class="n">APIKeyNotFoundError</span><span class="p">(</span><span class="s2">"kiconnect"</span><span class="p">,</span> <span class="s2">"KICONNECT_API_KEY"</span><span class="p">)</span>
-<a id="__codelineno-0-924" name="__codelineno-0-924"></a>
-<a id="__codelineno-0-925" name="__codelineno-0-925"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">AsyncOpenAI</span><span class="p">(</span>
-<a id="__codelineno-0-926" name="__codelineno-0-926"></a>            <span class="n">api_key</span><span class="o">=</span><span class="n">api_key</span><span class="p">,</span>
-<a id="__codelineno-0-927" name="__codelineno-0-927"></a>            <span class="n">base_url</span><span class="o">=</span><span class="s2">"https://chat.kiconnect.nrw/api/v1"</span><span class="p">,</span>
-<a id="__codelineno-0-928" name="__codelineno-0-928"></a>        <span class="p">)</span>
-<a id="__codelineno-0-929" name="__codelineno-0-929"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_validate_llm</span><span class="p">()</span>
-<a id="__codelineno-0-930" name="__codelineno-0-930"></a>
-<a id="__codelineno-0-931" name="__codelineno-0-931"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_chat_completion_impl</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">messages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<a id="__codelineno-0-932" name="__codelineno-0-932"></a><span class="w">        </span><span class="sd">"""Sync method raises error - use async version."""</span>
-<a id="__codelineno-0-933" name="__codelineno-0-933"></a>        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-<a id="__codelineno-0-934" name="__codelineno-0-934"></a>            <span class="s2">"AsyncKIConnectProvider only supports async methods. "</span> <span class="s2">"Use achat_completion() instead."</span>
-<a id="__codelineno-0-935" name="__codelineno-0-935"></a>        <span class="p">)</span>
-<a id="__codelineno-0-936" name="__codelineno-0-936"></a>
-<a id="__codelineno-0-937" name="__codelineno-0-937"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_achat_completion_impl</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">messages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<a id="__codelineno-0-938" name="__codelineno-0-938"></a><span class="w">        </span><span class="sd">"""Execute async chat completion with KI Connect."""</span>
-<a id="__codelineno-0-939" name="__codelineno-0-939"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="p">:</span>
-<a id="__codelineno-0-940" name="__codelineno-0-940"></a>            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"KI Connect client not initialized"</span><span class="p">)</span>
+<a id="__codelineno-0-916" name="__codelineno-0-916"></a>    <span class="nd">@staticmethod</span>
+<a id="__codelineno-0-917" name="__codelineno-0-917"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_uses_max_completion_tokens</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="__codelineno-0-918" name="__codelineno-0-918"></a><span class="w">        </span><span class="sd">"""Return whether a KI Connect model expects max_completion_tokens."""</span>
+<a id="__codelineno-0-919" name="__codelineno-0-919"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">model</span><span class="p">:</span>
+<a id="__codelineno-0-920" name="__codelineno-0-920"></a>            <span class="k">return</span> <span class="kc">False</span>
+<a id="__codelineno-0-921" name="__codelineno-0-921"></a>        <span class="n">normalized</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+<a id="__codelineno-0-922" name="__codelineno-0-922"></a>        <span class="k">return</span> <span class="n">normalized</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"openai-gpt5"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">normalized</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"openai-o"</span><span class="p">)</span>
+<a id="__codelineno-0-923" name="__codelineno-0-923"></a>
+<a id="__codelineno-0-924" name="__codelineno-0-924"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_completion_token_kwargs</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<a id="__codelineno-0-925" name="__codelineno-0-925"></a><span class="w">        </span><span class="sd">"""Build the provider-specific completion length argument."""</span>
+<a id="__codelineno-0-926" name="__codelineno-0-926"></a>        <span class="n">key</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-0-927" name="__codelineno-0-927"></a>            <span class="s2">"max_completion_tokens"</span>
+<a id="__codelineno-0-928" name="__codelineno-0-928"></a>            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_uses_max_completion_tokens</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">llm</span><span class="p">)</span>
+<a id="__codelineno-0-929" name="__codelineno-0-929"></a>            <span class="k">else</span> <span class="s2">"max_tokens"</span>
+<a id="__codelineno-0-930" name="__codelineno-0-930"></a>        <span class="p">)</span>
+<a id="__codelineno-0-931" name="__codelineno-0-931"></a>        <span class="k">return</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_tokens</span><span class="p">}</span>
+<a id="__codelineno-0-932" name="__codelineno-0-932"></a>
+<a id="__codelineno-0-933" name="__codelineno-0-933"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_initialize_client</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-0-934" name="__codelineno-0-934"></a><span class="w">        </span><span class="sd">"""Initialize async KI Connect client using OpenAI compatibility."""</span>
+<a id="__codelineno-0-935" name="__codelineno-0-935"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_available</span><span class="p">():</span>
+<a id="__codelineno-0-936" name="__codelineno-0-936"></a>            <span class="k">raise</span> <span class="n">ProviderNotAvailableError</span><span class="p">(</span><span class="s2">"kiconnect"</span><span class="p">,</span> <span class="s2">"openai"</span><span class="p">)</span>
+<a id="__codelineno-0-937" name="__codelineno-0-937"></a>
+<a id="__codelineno-0-938" name="__codelineno-0-938"></a>        <span class="n">api_key</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"api_key"</span><span class="p">)</span>
+<a id="__codelineno-0-939" name="__codelineno-0-939"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">api_key</span><span class="p">:</span>
+<a id="__codelineno-0-940" name="__codelineno-0-940"></a>            <span class="k">raise</span> <span class="n">APIKeyNotFoundError</span><span class="p">(</span><span class="s2">"kiconnect"</span><span class="p">,</span> <span class="s2">"KICONNECT_API_KEY"</span><span class="p">)</span>
 <a id="__codelineno-0-941" name="__codelineno-0-941"></a>
-<a id="__codelineno-0-942" name="__codelineno-0-942"></a>        <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">completions</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
-<a id="__codelineno-0-943" name="__codelineno-0-943"></a>            <span class="n">model</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">llm</span><span class="p">,</span>
-<a id="__codelineno-0-944" name="__codelineno-0-944"></a>            <span class="n">messages</span><span class="o">=</span><span class="n">messages</span><span class="p">,</span>
-<a id="__codelineno-0-945" name="__codelineno-0-945"></a>            <span class="n">temperature</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">temperature</span><span class="p">,</span>
-<a id="__codelineno-0-946" name="__codelineno-0-946"></a>            <span class="n">max_tokens</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">max_tokens</span><span class="p">,</span>
-<a id="__codelineno-0-947" name="__codelineno-0-947"></a>        <span class="p">)</span>
-<a id="__codelineno-0-948" name="__codelineno-0-948"></a>        <span class="n">message</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span>
-<a id="__codelineno-0-949" name="__codelineno-0-949"></a>
-<a id="__codelineno-0-950" name="__codelineno-0-950"></a>        <span class="c1"># Log thought signature if present (Gemini support)</span>
-<a id="__codelineno-0-951" name="__codelineno-0-951"></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">.providers</span><span class="w"> </span><span class="kn">import</span> <span class="n">logger</span>
-<a id="__codelineno-0-952" name="__codelineno-0-952"></a>
-<a id="__codelineno-0-953" name="__codelineno-0-953"></a>        <span class="n">extra_content</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="s2">"extra_content"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-<a id="__codelineno-0-954" name="__codelineno-0-954"></a>        <span class="k">if</span> <span class="n">extra_content</span><span class="p">:</span>
-<a id="__codelineno-0-955" name="__codelineno-0-955"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Received extra_content: </span><span class="si">{</span><span class="n">extra_content</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-0-956" name="__codelineno-0-956"></a>
-<a id="__codelineno-0-957" name="__codelineno-0-957"></a>        <span class="k">return</span> <span class="n">message</span><span class="o">.</span><span class="n">content</span>
+<a id="__codelineno-0-942" name="__codelineno-0-942"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">AsyncOpenAI</span><span class="p">(</span>
+<a id="__codelineno-0-943" name="__codelineno-0-943"></a>            <span class="n">api_key</span><span class="o">=</span><span class="n">api_key</span><span class="p">,</span>
+<a id="__codelineno-0-944" name="__codelineno-0-944"></a>            <span class="n">base_url</span><span class="o">=</span><span class="s2">"https://chat.kiconnect.nrw/api/v1"</span><span class="p">,</span>
+<a id="__codelineno-0-945" name="__codelineno-0-945"></a>        <span class="p">)</span>
+<a id="__codelineno-0-946" name="__codelineno-0-946"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_validate_llm</span><span class="p">()</span>
+<a id="__codelineno-0-947" name="__codelineno-0-947"></a>
+<a id="__codelineno-0-948" name="__codelineno-0-948"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_chat_completion_impl</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">messages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-0-949" name="__codelineno-0-949"></a><span class="w">        </span><span class="sd">"""Sync method raises error - use async version."""</span>
+<a id="__codelineno-0-950" name="__codelineno-0-950"></a>        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+<a id="__codelineno-0-951" name="__codelineno-0-951"></a>            <span class="s2">"AsyncKIConnectProvider only supports async methods. "</span> <span class="s2">"Use achat_completion() instead."</span>
+<a id="__codelineno-0-952" name="__codelineno-0-952"></a>        <span class="p">)</span>
+<a id="__codelineno-0-953" name="__codelineno-0-953"></a>
+<a id="__codelineno-0-954" name="__codelineno-0-954"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_achat_completion_impl</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">messages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-0-955" name="__codelineno-0-955"></a><span class="w">        </span><span class="sd">"""Execute async chat completion with KI Connect."""</span>
+<a id="__codelineno-0-956" name="__codelineno-0-956"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="p">:</span>
+<a id="__codelineno-0-957" name="__codelineno-0-957"></a>            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"KI Connect client not initialized"</span><span class="p">)</span>
 <a id="__codelineno-0-958" name="__codelineno-0-958"></a>
-<a id="__codelineno-0-959" name="__codelineno-0-959"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_achat_completion_stream_impl</span><span class="p">(</span>
-<a id="__codelineno-0-960" name="__codelineno-0-960"></a>        <span class="bp">self</span><span class="p">,</span> <span class="n">messages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span>
-<a id="__codelineno-0-961" name="__codelineno-0-961"></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncIterator</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<a id="__codelineno-0-962" name="__codelineno-0-962"></a><span class="w">        </span><span class="sd">"""Stream async chat completion with KI Connect."""</span>
-<a id="__codelineno-0-963" name="__codelineno-0-963"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="p">:</span>
-<a id="__codelineno-0-964" name="__codelineno-0-964"></a>            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"KI Connect client not initialized"</span><span class="p">)</span>
-<a id="__codelineno-0-965" name="__codelineno-0-965"></a>
-<a id="__codelineno-0-966" name="__codelineno-0-966"></a>        <span class="n">stream</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">completions</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
-<a id="__codelineno-0-967" name="__codelineno-0-967"></a>            <span class="n">model</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">llm</span><span class="p">,</span>
-<a id="__codelineno-0-968" name="__codelineno-0-968"></a>            <span class="n">messages</span><span class="o">=</span><span class="n">messages</span><span class="p">,</span>
-<a id="__codelineno-0-969" name="__codelineno-0-969"></a>            <span class="n">temperature</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">temperature</span><span class="p">,</span>
-<a id="__codelineno-0-970" name="__codelineno-0-970"></a>            <span class="n">max_tokens</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">max_tokens</span><span class="p">,</span>
-<a id="__codelineno-0-971" name="__codelineno-0-971"></a>            <span class="n">stream</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<a id="__codelineno-0-972" name="__codelineno-0-972"></a>        <span class="p">)</span>
+<a id="__codelineno-0-959" name="__codelineno-0-959"></a>        <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">completions</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+<a id="__codelineno-0-960" name="__codelineno-0-960"></a>            <span class="n">model</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">llm</span><span class="p">,</span>
+<a id="__codelineno-0-961" name="__codelineno-0-961"></a>            <span class="n">messages</span><span class="o">=</span><span class="n">messages</span><span class="p">,</span>
+<a id="__codelineno-0-962" name="__codelineno-0-962"></a>            <span class="n">temperature</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">temperature</span><span class="p">,</span>
+<a id="__codelineno-0-963" name="__codelineno-0-963"></a>            <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">_completion_token_kwargs</span><span class="p">(),</span>
+<a id="__codelineno-0-964" name="__codelineno-0-964"></a>        <span class="p">)</span>
+<a id="__codelineno-0-965" name="__codelineno-0-965"></a>        <span class="n">message</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span>
+<a id="__codelineno-0-966" name="__codelineno-0-966"></a>
+<a id="__codelineno-0-967" name="__codelineno-0-967"></a>        <span class="c1"># Log thought signature if present (Gemini support)</span>
+<a id="__codelineno-0-968" name="__codelineno-0-968"></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">.providers</span><span class="w"> </span><span class="kn">import</span> <span class="n">logger</span>
+<a id="__codelineno-0-969" name="__codelineno-0-969"></a>
+<a id="__codelineno-0-970" name="__codelineno-0-970"></a>        <span class="n">extra_content</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="s2">"extra_content"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<a id="__codelineno-0-971" name="__codelineno-0-971"></a>        <span class="k">if</span> <span class="n">extra_content</span><span class="p">:</span>
+<a id="__codelineno-0-972" name="__codelineno-0-972"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Received extra_content: </span><span class="si">{</span><span class="n">extra_content</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <a id="__codelineno-0-973" name="__codelineno-0-973"></a>
-<a id="__codelineno-0-974" name="__codelineno-0-974"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">stream</span><span class="p">:</span>
-<a id="__codelineno-0-975" name="__codelineno-0-975"></a>            <span class="k">if</span> <span class="n">chunk</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">delta</span><span class="o">.</span><span class="n">content</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-0-976" name="__codelineno-0-976"></a>                <span class="k">yield</span> <span class="n">chunk</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">delta</span><span class="o">.</span><span class="n">content</span>
-<a id="__codelineno-0-977" name="__codelineno-0-977"></a>
-<a id="__codelineno-0-978" name="__codelineno-0-978"></a>    <span class="nd">@staticmethod</span>
-<a id="__codelineno-0-979" name="__codelineno-0-979"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_default_model</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<a id="__codelineno-0-980" name="__codelineno-0-980"></a><span class="w">        </span><span class="sd">"""Get default KI Connect model."""</span>
-<a id="__codelineno-0-981" name="__codelineno-0-981"></a>        <span class="k">return</span> <span class="s2">"openai-gpt5.5"</span>
+<a id="__codelineno-0-974" name="__codelineno-0-974"></a>        <span class="k">return</span> <span class="n">message</span><span class="o">.</span><span class="n">content</span>
+<a id="__codelineno-0-975" name="__codelineno-0-975"></a>
+<a id="__codelineno-0-976" name="__codelineno-0-976"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_achat_completion_stream_impl</span><span class="p">(</span>
+<a id="__codelineno-0-977" name="__codelineno-0-977"></a>        <span class="bp">self</span><span class="p">,</span> <span class="n">messages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span>
+<a id="__codelineno-0-978" name="__codelineno-0-978"></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncIterator</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<a id="__codelineno-0-979" name="__codelineno-0-979"></a><span class="w">        </span><span class="sd">"""Stream async chat completion with KI Connect."""</span>
+<a id="__codelineno-0-980" name="__codelineno-0-980"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="p">:</span>
+<a id="__codelineno-0-981" name="__codelineno-0-981"></a>            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"KI Connect client not initialized"</span><span class="p">)</span>
 <a id="__codelineno-0-982" name="__codelineno-0-982"></a>
-<a id="__codelineno-0-983" name="__codelineno-0-983"></a>    <span class="nd">@staticmethod</span>
-<a id="__codelineno-0-984" name="__codelineno-0-984"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">is_available</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<a id="__codelineno-0-985" name="__codelineno-0-985"></a><span class="w">        </span><span class="sd">"""Check if AsyncOpenAI (required for KI Connect) is available."""</span>
-<a id="__codelineno-0-986" name="__codelineno-0-986"></a>        <span class="k">return</span> <span class="n">AsyncOpenAI</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
-<a id="__codelineno-0-987" name="__codelineno-0-987"></a>
-<a id="__codelineno-0-988" name="__codelineno-0-988"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">list_models</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<a id="__codelineno-0-989" name="__codelineno-0-989"></a><span class="w">        </span><span class="sd">"""List available models for KI Connect (sync)."""</span>
-<a id="__codelineno-0-990" name="__codelineno-0-990"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="p">:</span>
-<a id="__codelineno-0-991" name="__codelineno-0-991"></a>            <span class="k">return</span> <span class="p">[]</span>
-<a id="__codelineno-0-992" name="__codelineno-0-992"></a>        <span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-0-993" name="__codelineno-0-993"></a>            <span class="n">api_key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">api_key</span>
-<a id="__codelineno-0-994" name="__codelineno-0-994"></a>            <span class="n">url</span> <span class="o">=</span> <span class="s2">"https://chat.kiconnect.nrw/api/v1/models"</span>
-<a id="__codelineno-0-995" name="__codelineno-0-995"></a>            <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">api_key</span><span class="si">}</span><span class="s2">"</span><span class="p">}</span>
-<a id="__codelineno-0-996" name="__codelineno-0-996"></a>            <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
-<a id="__codelineno-0-997" name="__codelineno-0-997"></a>            <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span><span class="p">:</span>
-<a id="__codelineno-0-998" name="__codelineno-0-998"></a>                <span class="k">return</span> <span class="p">[</span><span class="n">m</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"data"</span><span class="p">,</span> <span class="p">[])]</span>
-<a id="__codelineno-0-999" name="__codelineno-0-999"></a>        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-<a id="__codelineno-0-1000" name="__codelineno-0-1000"></a>            <span class="kn">from</span><span class="w"> </span><span class="nn">.providers</span><span class="w"> </span><span class="kn">import</span> <span class="n">logger</span>
-<a id="__codelineno-0-1001" name="__codelineno-0-1001"></a>
-<a id="__codelineno-0-1002" name="__codelineno-0-1002"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error listing models for KI Connect: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-0-1003" name="__codelineno-0-1003"></a>        <span class="k">return</span> <span class="p">[]</span>
+<a id="__codelineno-0-983" name="__codelineno-0-983"></a>        <span class="n">stream</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">completions</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+<a id="__codelineno-0-984" name="__codelineno-0-984"></a>            <span class="n">model</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">llm</span><span class="p">,</span>
+<a id="__codelineno-0-985" name="__codelineno-0-985"></a>            <span class="n">messages</span><span class="o">=</span><span class="n">messages</span><span class="p">,</span>
+<a id="__codelineno-0-986" name="__codelineno-0-986"></a>            <span class="n">temperature</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">temperature</span><span class="p">,</span>
+<a id="__codelineno-0-987" name="__codelineno-0-987"></a>            <span class="n">stream</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-0-988" name="__codelineno-0-988"></a>            <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">_completion_token_kwargs</span><span class="p">(),</span>
+<a id="__codelineno-0-989" name="__codelineno-0-989"></a>        <span class="p">)</span>
+<a id="__codelineno-0-990" name="__codelineno-0-990"></a>
+<a id="__codelineno-0-991" name="__codelineno-0-991"></a>        <span class="k">async</span> <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">stream</span><span class="p">:</span>
+<a id="__codelineno-0-992" name="__codelineno-0-992"></a>            <span class="k">if</span> <span class="n">chunk</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">delta</span><span class="o">.</span><span class="n">content</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-0-993" name="__codelineno-0-993"></a>                <span class="k">yield</span> <span class="n">chunk</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">delta</span><span class="o">.</span><span class="n">content</span>
+<a id="__codelineno-0-994" name="__codelineno-0-994"></a>
+<a id="__codelineno-0-995" name="__codelineno-0-995"></a>    <span class="nd">@staticmethod</span>
+<a id="__codelineno-0-996" name="__codelineno-0-996"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_default_model</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-0-997" name="__codelineno-0-997"></a><span class="w">        </span><span class="sd">"""Get default KI Connect model."""</span>
+<a id="__codelineno-0-998" name="__codelineno-0-998"></a>        <span class="k">return</span> <span class="s2">"openai-gpt5.5"</span>
+<a id="__codelineno-0-999" name="__codelineno-0-999"></a>
+<a id="__codelineno-0-1000" name="__codelineno-0-1000"></a>    <span class="nd">@staticmethod</span>
+<a id="__codelineno-0-1001" name="__codelineno-0-1001"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">is_available</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="__codelineno-0-1002" name="__codelineno-0-1002"></a><span class="w">        </span><span class="sd">"""Check if AsyncOpenAI (required for KI Connect) is available."""</span>
+<a id="__codelineno-0-1003" name="__codelineno-0-1003"></a>        <span class="k">return</span> <span class="n">AsyncOpenAI</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+<a id="__codelineno-0-1004" name="__codelineno-0-1004"></a>
+<a id="__codelineno-0-1005" name="__codelineno-0-1005"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">list_models</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<a id="__codelineno-0-1006" name="__codelineno-0-1006"></a><span class="w">        </span><span class="sd">"""List available models for KI Connect (sync)."""</span>
+<a id="__codelineno-0-1007" name="__codelineno-0-1007"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="p">:</span>
+<a id="__codelineno-0-1008" name="__codelineno-0-1008"></a>            <span class="k">return</span> <span class="p">[]</span>
+<a id="__codelineno-0-1009" name="__codelineno-0-1009"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-0-1010" name="__codelineno-0-1010"></a>            <span class="n">api_key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">api_key</span>
+<a id="__codelineno-0-1011" name="__codelineno-0-1011"></a>            <span class="n">url</span> <span class="o">=</span> <span class="s2">"https://chat.kiconnect.nrw/api/v1/models"</span>
+<a id="__codelineno-0-1012" name="__codelineno-0-1012"></a>            <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">api_key</span><span class="si">}</span><span class="s2">"</span><span class="p">}</span>
+<a id="__codelineno-0-1013" name="__codelineno-0-1013"></a>            <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
+<a id="__codelineno-0-1014" name="__codelineno-0-1014"></a>            <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span><span class="p">:</span>
+<a id="__codelineno-0-1015" name="__codelineno-0-1015"></a>                <span class="k">return</span> <span class="p">[</span><span class="n">m</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"data"</span><span class="p">,</span> <span class="p">[])]</span>
+<a id="__codelineno-0-1016" name="__codelineno-0-1016"></a>        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-0-1017" name="__codelineno-0-1017"></a>            <span class="kn">from</span><span class="w"> </span><span class="nn">.providers</span><span class="w"> </span><span class="kn">import</span> <span class="n">logger</span>
+<a id="__codelineno-0-1018" name="__codelineno-0-1018"></a>
+<a id="__codelineno-0-1019" name="__codelineno-0-1019"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error listing models for KI Connect: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-0-1020" name="__codelineno-0-1020"></a>        <span class="k">return</span> <span class="p">[]</span>
 </code></pre></div></td></tr></table></div>
               </details>
 
@@ -4770,13 +4804,13 @@
 
             <details class="quote">
               <summary>Source code in <code>llm_client/providers/async_providers.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-978">978</a></span>
-<span class="normal"><a href="#__codelineno-0-979">979</a></span>
-<span class="normal"><a href="#__codelineno-0-980">980</a></span>
-<span class="normal"><a href="#__codelineno-0-981">981</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-978" name="__codelineno-0-978"></a><span class="nd">@staticmethod</span>
-<a id="__codelineno-0-979" name="__codelineno-0-979"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_default_model</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<a id="__codelineno-0-980" name="__codelineno-0-980"></a><span class="w">    </span><span class="sd">"""Get default KI Connect model."""</span>
-<a id="__codelineno-0-981" name="__codelineno-0-981"></a>    <span class="k">return</span> <span class="s2">"openai-gpt5.5"</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-995">995</a></span>
+<span class="normal"><a href="#__codelineno-0-996">996</a></span>
+<span class="normal"><a href="#__codelineno-0-997">997</a></span>
+<span class="normal"><a href="#__codelineno-0-998">998</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-995" name="__codelineno-0-995"></a><span class="nd">@staticmethod</span>
+<a id="__codelineno-0-996" name="__codelineno-0-996"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_default_model</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-0-997" name="__codelineno-0-997"></a><span class="w">    </span><span class="sd">"""Get default KI Connect model."""</span>
+<a id="__codelineno-0-998" name="__codelineno-0-998"></a>    <span class="k">return</span> <span class="s2">"openai-gpt5.5"</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -4802,13 +4836,13 @@
 
             <details class="quote">
               <summary>Source code in <code>llm_client/providers/async_providers.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-983">983</a></span>
-<span class="normal"><a href="#__codelineno-0-984">984</a></span>
-<span class="normal"><a href="#__codelineno-0-985">985</a></span>
-<span class="normal"><a href="#__codelineno-0-986">986</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-983" name="__codelineno-0-983"></a><span class="nd">@staticmethod</span>
-<a id="__codelineno-0-984" name="__codelineno-0-984"></a><span class="k">def</span><span class="w"> </span><span class="nf">is_available</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<a id="__codelineno-0-985" name="__codelineno-0-985"></a><span class="w">    </span><span class="sd">"""Check if AsyncOpenAI (required for KI Connect) is available."""</span>
-<a id="__codelineno-0-986" name="__codelineno-0-986"></a>    <span class="k">return</span> <span class="n">AsyncOpenAI</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1000">1000</a></span>
+<span class="normal"><a href="#__codelineno-0-1001">1001</a></span>
+<span class="normal"><a href="#__codelineno-0-1002">1002</a></span>
+<span class="normal"><a href="#__codelineno-0-1003">1003</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1000" name="__codelineno-0-1000"></a><span class="nd">@staticmethod</span>
+<a id="__codelineno-0-1001" name="__codelineno-0-1001"></a><span class="k">def</span><span class="w"> </span><span class="nf">is_available</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="__codelineno-0-1002" name="__codelineno-0-1002"></a><span class="w">    </span><span class="sd">"""Check if AsyncOpenAI (required for KI Connect) is available."""</span>
+<a id="__codelineno-0-1003" name="__codelineno-0-1003"></a>    <span class="k">return</span> <span class="n">AsyncOpenAI</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -4830,37 +4864,37 @@
 
             <details class="quote">
               <summary>Source code in <code>llm_client/providers/async_providers.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-988"> 988</a></span>
-<span class="normal"><a href="#__codelineno-0-989"> 989</a></span>
-<span class="normal"><a href="#__codelineno-0-990"> 990</a></span>
-<span class="normal"><a href="#__codelineno-0-991"> 991</a></span>
-<span class="normal"><a href="#__codelineno-0-992"> 992</a></span>
-<span class="normal"><a href="#__codelineno-0-993"> 993</a></span>
-<span class="normal"><a href="#__codelineno-0-994"> 994</a></span>
-<span class="normal"><a href="#__codelineno-0-995"> 995</a></span>
-<span class="normal"><a href="#__codelineno-0-996"> 996</a></span>
-<span class="normal"><a href="#__codelineno-0-997"> 997</a></span>
-<span class="normal"><a href="#__codelineno-0-998"> 998</a></span>
-<span class="normal"><a href="#__codelineno-0-999"> 999</a></span>
-<span class="normal"><a href="#__codelineno-0-1000">1000</a></span>
-<span class="normal"><a href="#__codelineno-0-1001">1001</a></span>
-<span class="normal"><a href="#__codelineno-0-1002">1002</a></span>
-<span class="normal"><a href="#__codelineno-0-1003">1003</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-988" name="__codelineno-0-988"></a><span class="k">def</span><span class="w"> </span><span class="nf">list_models</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<a id="__codelineno-0-989" name="__codelineno-0-989"></a><span class="w">    </span><span class="sd">"""List available models for KI Connect (sync)."""</span>
-<a id="__codelineno-0-990" name="__codelineno-0-990"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="p">:</span>
-<a id="__codelineno-0-991" name="__codelineno-0-991"></a>        <span class="k">return</span> <span class="p">[]</span>
-<a id="__codelineno-0-992" name="__codelineno-0-992"></a>    <span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-0-993" name="__codelineno-0-993"></a>        <span class="n">api_key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">api_key</span>
-<a id="__codelineno-0-994" name="__codelineno-0-994"></a>        <span class="n">url</span> <span class="o">=</span> <span class="s2">"https://chat.kiconnect.nrw/api/v1/models"</span>
-<a id="__codelineno-0-995" name="__codelineno-0-995"></a>        <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">api_key</span><span class="si">}</span><span class="s2">"</span><span class="p">}</span>
-<a id="__codelineno-0-996" name="__codelineno-0-996"></a>        <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
-<a id="__codelineno-0-997" name="__codelineno-0-997"></a>        <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span><span class="p">:</span>
-<a id="__codelineno-0-998" name="__codelineno-0-998"></a>            <span class="k">return</span> <span class="p">[</span><span class="n">m</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"data"</span><span class="p">,</span> <span class="p">[])]</span>
-<a id="__codelineno-0-999" name="__codelineno-0-999"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-<a id="__codelineno-0-1000" name="__codelineno-0-1000"></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">.providers</span><span class="w"> </span><span class="kn">import</span> <span class="n">logger</span>
-<a id="__codelineno-0-1001" name="__codelineno-0-1001"></a>
-<a id="__codelineno-0-1002" name="__codelineno-0-1002"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error listing models for KI Connect: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-0-1003" name="__codelineno-0-1003"></a>    <span class="k">return</span> <span class="p">[]</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1005">1005</a></span>
+<span class="normal"><a href="#__codelineno-0-1006">1006</a></span>
+<span class="normal"><a href="#__codelineno-0-1007">1007</a></span>
+<span class="normal"><a href="#__codelineno-0-1008">1008</a></span>
+<span class="normal"><a href="#__codelineno-0-1009">1009</a></span>
+<span class="normal"><a href="#__codelineno-0-1010">1010</a></span>
+<span class="normal"><a href="#__codelineno-0-1011">1011</a></span>
+<span class="normal"><a href="#__codelineno-0-1012">1012</a></span>
+<span class="normal"><a href="#__codelineno-0-1013">1013</a></span>
+<span class="normal"><a href="#__codelineno-0-1014">1014</a></span>
+<span class="normal"><a href="#__codelineno-0-1015">1015</a></span>
+<span class="normal"><a href="#__codelineno-0-1016">1016</a></span>
+<span class="normal"><a href="#__codelineno-0-1017">1017</a></span>
+<span class="normal"><a href="#__codelineno-0-1018">1018</a></span>
+<span class="normal"><a href="#__codelineno-0-1019">1019</a></span>
+<span class="normal"><a href="#__codelineno-0-1020">1020</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1005" name="__codelineno-0-1005"></a><span class="k">def</span><span class="w"> </span><span class="nf">list_models</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<a id="__codelineno-0-1006" name="__codelineno-0-1006"></a><span class="w">    </span><span class="sd">"""List available models for KI Connect (sync)."""</span>
+<a id="__codelineno-0-1007" name="__codelineno-0-1007"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="p">:</span>
+<a id="__codelineno-0-1008" name="__codelineno-0-1008"></a>        <span class="k">return</span> <span class="p">[]</span>
+<a id="__codelineno-0-1009" name="__codelineno-0-1009"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-0-1010" name="__codelineno-0-1010"></a>        <span class="n">api_key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">api_key</span>
+<a id="__codelineno-0-1011" name="__codelineno-0-1011"></a>        <span class="n">url</span> <span class="o">=</span> <span class="s2">"https://chat.kiconnect.nrw/api/v1/models"</span>
+<a id="__codelineno-0-1012" name="__codelineno-0-1012"></a>        <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">api_key</span><span class="si">}</span><span class="s2">"</span><span class="p">}</span>
+<a id="__codelineno-0-1013" name="__codelineno-0-1013"></a>        <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
+<a id="__codelineno-0-1014" name="__codelineno-0-1014"></a>        <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span><span class="p">:</span>
+<a id="__codelineno-0-1015" name="__codelineno-0-1015"></a>            <span class="k">return</span> <span class="p">[</span><span class="n">m</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"data"</span><span class="p">,</span> <span class="p">[])]</span>
+<a id="__codelineno-0-1016" name="__codelineno-0-1016"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-0-1017" name="__codelineno-0-1017"></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">.providers</span><span class="w"> </span><span class="kn">import</span> <span class="n">logger</span>
+<a id="__codelineno-0-1018" name="__codelineno-0-1018"></a>
+<a id="__codelineno-0-1019" name="__codelineno-0-1019"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error listing models for KI Connect: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-0-1020" name="__codelineno-0-1020"></a>    <span class="k">return</span> <span class="p">[]</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
