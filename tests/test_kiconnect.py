@@ -53,6 +53,27 @@ class TestKIConnectProvider:
             response = provider.chat_completion(messages)
 
             assert response == "Test response"
+            kwargs = mock_client.chat.completions.create.call_args.kwargs
+            assert kwargs["max_completion_tokens"] == provider.max_tokens
+            assert "max_tokens" not in kwargs
+
+    def test_chat_completion_uses_legacy_max_tokens_for_other_models(self):
+        """Test: Non-OpenAI KI Connect models still receive max_tokens."""
+        mock_response = MagicMock()
+        mock_response.choices[0].message.content = "Test response"
+        mock_response.choices[0].message.extra_content = None
+
+        with patch("llm_client.providers.providers.OpenAI") as mock_openai:
+            mock_client = MagicMock()
+            mock_client.chat.completions.create.return_value = mock_response
+            mock_openai.return_value = mock_client
+
+            provider = KIConnectProvider(llm="mistralai-mistral-small-4-119b-2603", api_key="test")
+            provider.chat_completion([{"role": "user", "content": "Hello"}])
+
+            kwargs = mock_client.chat.completions.create.call_args.kwargs
+            assert kwargs["max_tokens"] == provider.max_tokens
+            assert "max_completion_tokens" not in kwargs
 
     def test_get_default_model(self):
         """Test: Default model is correct."""
@@ -92,3 +113,6 @@ class TestAsyncKIConnectProvider:
             response = await provider.achat_completion(messages)
 
             assert response == "Async test response"
+            kwargs = mock_client.chat.completions.create.call_args.kwargs
+            assert kwargs["max_completion_tokens"] == provider.max_tokens
+            assert "max_tokens" not in kwargs

@@ -1407,6 +1407,28 @@ class AnthropicProvider(BaseProvider):
 class KIConnectProvider(BaseProvider):
     """Provider for KI Connect (KI:edu.nrw) via OpenAI compatibility mode."""
 
+    @staticmethod
+    def _uses_max_completion_tokens(model: str | None) -> bool:
+        """Return whether a KI Connect model expects max_completion_tokens.
+
+        Newer OpenAI reasoning/chat models reject the legacy max_tokens parameter.
+        Keep the public LLMClient argument as max_tokens, but translate it for
+        affected OpenAI-compatible KI Connect models at request time.
+        """
+        if not model:
+            return False
+        normalized = model.lower()
+        return normalized.startswith("openai-gpt5") or normalized.startswith("openai-o")
+
+    def _completion_token_kwargs(self) -> dict[str, int]:
+        """Build the provider-specific completion length argument."""
+        key = (
+            "max_completion_tokens"
+            if self._uses_max_completion_tokens(self.llm)
+            else "max_tokens"
+        )
+        return {key: self.max_tokens}
+
     def _initialize_client(self, **kwargs: Any) -> None:
         """Initialize KI Connect client using OpenAI compatibility.
 
@@ -1456,7 +1478,7 @@ class KIConnectProvider(BaseProvider):
             model=self.llm,
             messages=messages,
             temperature=self.temperature,
-            max_tokens=self.max_tokens,
+            **self._completion_token_kwargs(),
         )
 
         message = response.choices[0].message
@@ -1493,8 +1515,8 @@ class KIConnectProvider(BaseProvider):
             model=self.llm,
             messages=messages,
             temperature=self.temperature,
-            max_tokens=self.max_tokens,
             stream=True,
+            **self._completion_token_kwargs(),
         )
 
         for chunk in stream:
