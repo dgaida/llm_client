@@ -1,4 +1,4 @@
-# RAG Chatbot mit LLMClient (Groq, OpenAI & Hugging Face)
+# RAG Chatbot mit LLMClient (Groq, OpenAI, KI Connect & Hugging Face)
 
 [![Open In Colab](../../assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/llm_client/blob/master/notebooks/RAGChatbot_groq_API.ipynb)
 
@@ -8,6 +8,7 @@
 - [Hugging Face Access Token erstellen](#hugging-face-access-token-erstellen)  
 - [Groq API Key erstellen](#groq-api-key-erstellen)  
 - [OpenAI API Key erstellen](#openai-api-key-erstellen)  
+- [KI Connect API Key erstellen](#ki-connect-api-key-erstellen)
 - [API Keys als Secrets in Google Colab hinterlegen](#api-keys-als-secrets-in-google-colab-hinterlegen)  
 - [Nutzung von LLMClient im Notebook](#nutzung-von-llmclient-im-notebook)  
 - [Ressourcen zu RAG](#ressourcen-zu-rag)  
@@ -78,8 +79,9 @@ Das Notebook demonstriert:
 | **Hugging Face Access Token** | ✅ **erforderlich** | Herunterladen des Embedding-Modells zur lokalen Ausführung |
 | **Groq API Key** | optional | Nutzung der [`Groq`](https://console.groq.com/home) LLM-API |
 | **OpenAI API Key** | optional | Nutzung der OpenAI LLM-API |
+| **KI Connect API Key** | optional | Nutzung der KI-Connect-LLM-API der KI:edu.nrw-Infrastruktur |
 
-Wenn weder Groq- noch OpenAI-Key gesetzt sind, nutzt `LLMClient` automatisch **Ollama** (funktioniert nur lokal und nicht in Google Colab).
+Wenn weder Groq-, OpenAI- noch KI-Connect-Key gesetzt sind, nutzt `LLMClient` automatisch **Ollama** (funktioniert nur lokal und nicht in Google Colab).
 
 ---
 
@@ -135,6 +137,24 @@ Der OpenAI API Key erlaubt die Nutzung von **OpenAI-Modellen** (z. B. GPT-4 oder
 
 ---
 
+## 🔑 KI Connect API Key erstellen
+
+Der KI Connect API Key ermöglicht den Zugriff auf die KI-Connect-Modelle über die Plattform [https://chat.kiconnect.nrw/app](https://chat.kiconnect.nrw/app). Im `LLMClient` wird dieser Schlüssel über das Secret bzw. die Umgebungsvariable `KICONNECT_API_KEY` verwendet.
+
+1. Öffne [https://chat.kiconnect.nrw/app](https://chat.kiconnect.nrw/app) und melde dich mit deinem Hochschul- bzw. Organisationskonto an.
+
+2. Klicke auf deinen User Account und wähle das Menü **API-Schlüsselverwaltung**.
+
+![KI Connect – API-Bereich](../../assets/tutorials/KI_connect_API.png){ width="850" style="display: block; margin: 0 auto" }
+
+3. Erstelle einen neuen API Key über **Schlüssel erstellen**.
+
+![KI Connect – API Key erstellen](../../assets/tutorials/KI_connect_API_Key_create.png){ width="850" style="display: block; margin: 0 auto" }
+
+4. Kopiere den generierten Key und speichere ihn sicher. Der Key wird später in Google Colab als Secret `KICONNECT_API_KEY` hinterlegt.
+
+---
+
 ## Google Gemini API Key erstellen
 
 1. Besuche [Google AI Studio](https://aistudio.google.com/apikey)  
@@ -156,10 +176,11 @@ Der OpenAI API Key erlaubt die Nutzung von **OpenAI-Modellen** (z. B. GPT-4 oder
 
    | Name | Wert |
    |-------|------|
-   | `API_KEY` | (empfohlen) dein API Key für OpenAI, Groq oder Gemini (automatische Erkennung) |
+   | `API_KEY` | (empfohlen) dein API Key für OpenAI, Groq, Gemini oder KI Connect (automatische Erkennung) |
    | `HF_TOKEN` | dein Hugging Face Access Token |
    | `GROQ_API_KEY` | (optional) dein Groq API Key |
    | `OPENAI_API_KEY` | (optional) dein OpenAI API Key |
+   | `KICONNECT_API_KEY` | (optional) dein KI Connect API Key |
 
 ---
 
