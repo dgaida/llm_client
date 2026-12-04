@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#rag-chatbot-mit-llmclient-groq-openai-hugging-face" class="md-skip">
+        <a href="#rag-chatbot-mit-llmclient-groq-openai-ki-connect-hugging-face" class="md-skip">
           Zum Inhalt
         </a>
       
@@ -1136,6 +1136,15 @@
   <a href="#openai-api-key-erstellen" class="md-nav__link">
     <span class="md-ellipsis">
       🔮 OpenAI API Key erstellen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ki-connect-api-key-erstellen" class="md-nav__link">
+    <span class="md-ellipsis">
+      🔑 KI Connect API Key erstellen
     </span>
   </a>
   
@@ -2257,6 +2266,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ki-connect-api-key-erstellen" class="md-nav__link">
+    <span class="md-ellipsis">
+      🔑 KI Connect API Key erstellen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#google-gemini-api-key-erstellen" class="md-nav__link">
     <span class="md-ellipsis">
       Google Gemini API Key erstellen
@@ -2319,7 +2337,7 @@
   
 
 
-<h1 id="rag-chatbot-mit-llmclient-groq-openai-hugging-face">RAG Chatbot mit LLMClient (Groq, OpenAI &amp; Hugging Face)<a class="headerlink" href="#rag-chatbot-mit-llmclient-groq-openai-hugging-face" title="Permanent link">&para;</a></h1>
+<h1 id="rag-chatbot-mit-llmclient-groq-openai-ki-connect-hugging-face">RAG Chatbot mit LLMClient (Groq, OpenAI, KI Connect &amp; Hugging Face)<a class="headerlink" href="#rag-chatbot-mit-llmclient-groq-openai-ki-connect-hugging-face" title="Permanent link">&para;</a></h1>
 <p><a href="https://colab.research.google.com/github/dgaida/llm_client/blob/master/notebooks/RAGChatbot_groq_API.ipynb"><img alt="Open In Colab" src="../../assets/colab-badge.svg" /></a></p>
 <ul>
 <li><a href="#ueberblick-ueber-retrieval-augmented-generation-rag">Überblick über Retrieval-Augmented Generation (RAG)</a>  </li>
@@ -2328,6 +2346,7 @@
 <li><a href="#hugging-face-access-token-erstellen">Hugging Face Access Token erstellen</a>  </li>
 <li><a href="#groq-api-key-erstellen">Groq API Key erstellen</a>  </li>
 <li><a href="#openai-api-key-erstellen">OpenAI API Key erstellen</a>  </li>
+<li><a href="#ki-connect-api-key-erstellen">KI Connect API Key erstellen</a></li>
 <li><a href="#api-keys-als-secrets-in-google-colab-hinterlegen">API Keys als Secrets in Google Colab hinterlegen</a>  </li>
 <li><a href="#nutzung-von-llmclient-im-notebook">Nutzung von LLMClient im Notebook</a>  </li>
 <li><a href="#ressourcen-zu-rag">Ressourcen zu RAG</a>  </li>
@@ -2397,9 +2416,14 @@ Eigene Darstellung, inspiriert durch das Kursmaterial aus <a href="https://www.c
 <td>optional</td>
 <td>Nutzung der OpenAI LLM-API</td>
 </tr>
+<tr>
+<td><strong>KI Connect API Key</strong></td>
+<td>optional</td>
+<td>Nutzung der KI-Connect-LLM-API der KI:edu.nrw-Infrastruktur</td>
+</tr>
 </tbody>
 </table>
-<p>Wenn weder Groq- noch OpenAI-Key gesetzt sind, nutzt <code>LLMClient</code> automatisch <strong>Ollama</strong> (funktioniert nur lokal und nicht in Google Colab).</p>
+<p>Wenn weder Groq-, OpenAI- noch KI-Connect-Key gesetzt sind, nutzt <code>LLMClient</code> automatisch <strong>Ollama</strong> (funktioniert nur lokal und nicht in Google Colab).</p>
 <hr />
 <h2 id="hugging-face-access-token-erstellen">🦮 Hugging Face Access Token erstellen<a class="headerlink" href="#hugging-face-access-token-erstellen" title="Permanent link">&para;</a></h2>
 <p>Der Hugging Face Access Token wird benötigt, um auf <strong>Embedding-Modelle</strong> und andere KI-Modelle aus der Hugging Face Model Hub zuzugreifen, die zur Berechnung der Satz-Embeddings verwendet werden. Diese werden von dem Model Hub heruntergeladen und lokal ausgeführt.</p>
@@ -2450,6 +2474,25 @@ Eigene Darstellung, inspiriert durch das Kursmaterial aus <a href="https://www.c
 <li>Kopiere den Key (beginnt meist mit <code>sk-...</code>).  </li>
 </ol>
 <hr />
+<h2 id="ki-connect-api-key-erstellen">🔑 KI Connect API Key erstellen<a class="headerlink" href="#ki-connect-api-key-erstellen" title="Permanent link">&para;</a></h2>
+<p>Der KI Connect API Key ermöglicht den Zugriff auf die KI-Connect-Modelle über die Plattform <a href="https://chat.kiconnect.nrw/app">https://chat.kiconnect.nrw/app</a>. Im <code>LLMClient</code> wird dieser Schlüssel über das Secret bzw. die Umgebungsvariable <code>KICONNECT_API_KEY</code> verwendet.</p>
+<ol>
+<li>
+<p>Öffne <a href="https://chat.kiconnect.nrw/app">https://chat.kiconnect.nrw/app</a> und melde dich mit deinem Hochschul- bzw. Organisationskonto an.</p>
+</li>
+<li>
+<p>Klicke auf deinen User Account und wähle das Menü <strong>API-Schlüsselverwaltung</strong>.</p>
+</li>
+</ol>
+<p><img alt="KI Connect – API-Bereich" src="../../assets/tutorials/KI_connect_API.png" style="display: block; margin: 0 auto" width="850" /></p>
+<ol>
+<li>Erstelle einen neuen API Key über <strong>Schlüssel erstellen</strong>.</li>
+</ol>
+<p><img alt="KI Connect – API Key erstellen" src="../../assets/tutorials/KI_connect_API_Key_create.png" style="display: block; margin: 0 auto" width="850" /></p>
+<ol>
+<li>Kopiere den generierten Key und speichere ihn sicher. Der Key wird später in Google Colab als Secret <code>KICONNECT_API_KEY</code> hinterlegt.</li>
+</ol>
+<hr />
 <h2 id="google-gemini-api-key-erstellen">Google Gemini API Key erstellen<a class="headerlink" href="#google-gemini-api-key-erstellen" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Besuche <a href="https://aistudio.google.com/apikey">Google AI Studio</a>  </li>
@@ -2477,7 +2520,7 @@ Eigene Darstellung, inspiriert durch das Kursmaterial aus <a href="https://www.c
 <tbody>
 <tr>
 <td><code>API_KEY</code></td>
-<td>(empfohlen) dein API Key für OpenAI, Groq oder Gemini (automatische Erkennung)</td>
+<td>(empfohlen) dein API Key für OpenAI, Groq, Gemini oder KI Connect (automatische Erkennung)</td>
 </tr>
 <tr>
 <td><code>HF_TOKEN</code></td>
@@ -2490,6 +2533,10 @@ Eigene Darstellung, inspiriert durch das Kursmaterial aus <a href="https://www.c
 <tr>
 <td><code>OPENAI_API_KEY</code></td>
 <td>(optional) dein OpenAI API Key</td>
+</tr>
+<tr>
+<td><code>KICONNECT_API_KEY</code></td>
+<td>(optional) dein KI Connect API Key</td>
 </tr>
 </tbody>
 </table>
