@@ -75,6 +75,30 @@ class TestKIConnectProvider:
             assert kwargs["max_tokens"] == provider.max_tokens
             assert "max_completion_tokens" not in kwargs
 
+    def test_temperature_is_normalized_for_openai_models(self):
+        """Test: KI Connect OpenAI models warn and force temperature=1."""
+        with patch("llm_client.providers.providers.OpenAI") as mock_openai:
+            mock_openai.return_value = MagicMock()
+
+            with pytest.warns(UserWarning, match="only supports temperature=1"):
+                provider = KIConnectProvider(
+                    llm="openai-gpt5.5", temperature=0.7, api_key="test"
+                )
+
+            assert provider.temperature == 1
+
+    def test_temperature_is_preserved_when_supported(self):
+        """Test: Other KI Connect models preserve custom temperatures."""
+        with patch("llm_client.providers.providers.OpenAI") as mock_openai:
+            mock_openai.return_value = MagicMock()
+            provider = KIConnectProvider(
+                llm="mistralai-mistral-small-4-119b-2603",
+                temperature=0.7,
+                api_key="test",
+            )
+
+            assert provider.temperature == 0.7
+
     def test_get_default_model(self):
         """Test: Default model is correct."""
         assert KIConnectProvider.get_default_model() == "openai-gpt5.5"
@@ -116,3 +140,15 @@ class TestAsyncKIConnectProvider:
             kwargs = mock_client.chat.completions.create.call_args.kwargs
             assert kwargs["max_completion_tokens"] == provider.max_tokens
             assert "max_tokens" not in kwargs
+
+    async def test_async_temperature_is_normalized_for_openai_models(self):
+        """Test: Async KI Connect OpenAI models warn and force temperature=1."""
+        with patch("llm_client.providers.async_providers.AsyncOpenAI") as mock_async_openai:
+            mock_async_openai.return_value = MagicMock()
+
+            with pytest.warns(UserWarning, match="only supports temperature=1"):
+                provider = AsyncKIConnectProvider(
+                    llm="openai-gpt5.5", temperature=0.7, api_key="test"
+                )
+
+            assert provider.temperature == 1

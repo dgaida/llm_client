@@ -1,5 +1,6 @@
 """Concrete implementations of LLM providers with streaming support."""
 
+import warnings
 from collections.abc import Iterator
 from typing import Any
 
@@ -1429,6 +1430,22 @@ class KIConnectProvider(BaseProvider):
         )
         return {key: self.max_tokens}
 
+    def _normalize_temperature(self) -> None:
+        """Normalize unsupported temperature values for constrained KI Connect models."""
+        if self._uses_max_completion_tokens(self.llm) and self.temperature != 1:
+            warnings.warn(
+                f"KI Connect model '{self.llm}' only supports temperature=1. "
+                f"Received temperature={self.temperature}; using temperature=1 instead.",
+                UserWarning,
+                stacklevel=3,
+            )
+            logger.warning(
+                "KI Connect model %s only supports temperature=1; overriding temperature=%s",
+                self.llm,
+                self.temperature,
+            )
+            self.temperature = 1
+
     def _initialize_client(self, **kwargs: Any) -> None:
         """Initialize KI Connect client using OpenAI compatibility.
 
@@ -1440,6 +1457,7 @@ class KIConnectProvider(BaseProvider):
             APIKeyNotFoundError: If API key is missing.
         """
         logger.debug("Initializing KI Connect provider")
+        self._normalize_temperature()
 
         if not self.is_available():
             logger.error("OpenAI package not available (required for KI Connect)")
