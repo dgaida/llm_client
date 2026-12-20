@@ -920,7 +920,7 @@ class AsyncKIConnectProvider(BaseProvider, AsyncProviderMixin):
         if not model:
             return False
         normalized = model.lower()
-        return normalized.startswith("openai-gpt5") or normalized.startswith("openai-o")
+        return normalized.startswith(("openai-gpt5", "openai-gpt-5", "openai-o"))
 
     def _completion_token_kwargs(self) -> dict[str, int]:
         """Build the provider-specific completion length argument."""

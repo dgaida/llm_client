@@ -36,7 +36,8 @@ class TestKIConnectProvider:
         ):
             KIConnectProvider(llm="openai-gpt5.5", temperature=0.7, max_tokens=512)
 
-    def test_chat_completion_success(self):
+    @pytest.mark.parametrize("model", ["openai-gpt5.5", "openai-gpt-5.6-sol"])
+    def test_chat_completion_success(self, model):
         """Test: Chat completion returns correct response."""
         mock_response = MagicMock()
         mock_response.choices[0].message.content = "Test response"
@@ -48,7 +49,7 @@ class TestKIConnectProvider:
             mock_client.chat.completions.create.return_value = mock_response
             mock_openai.return_value = mock_client
 
-            provider = KIConnectProvider(llm="openai-gpt5.5", api_key="test")
+            provider = KIConnectProvider(llm=model, api_key="test")
             messages = [{"role": "user", "content": "Hello"}]
             response = provider.chat_completion(messages)
 
@@ -75,15 +76,14 @@ class TestKIConnectProvider:
             assert kwargs["max_tokens"] == provider.max_tokens
             assert "max_completion_tokens" not in kwargs
 
-    def test_temperature_is_normalized_for_openai_models(self):
+    @pytest.mark.parametrize("model", ["openai-gpt5.5", "openai-gpt-5.6-sol"])
+    def test_temperature_is_normalized_for_openai_models(self, model):
         """Test: KI Connect OpenAI models warn and force temperature=1."""
         with patch("llm_client.providers.providers.OpenAI") as mock_openai:
             mock_openai.return_value = MagicMock()
 
             with pytest.warns(UserWarning, match="only supports temperature=1"):
-                provider = KIConnectProvider(
-                    llm="openai-gpt5.5", temperature=0.7, api_key="test"
-                )
+                provider = KIConnectProvider(llm=model, temperature=0.7, api_key="test")
 
             assert provider.temperature == 1
 
@@ -121,7 +121,8 @@ class TestAsyncKIConnectProvider:
                 api_key="test", base_url="https://chat.kiconnect.nrw/api/v1"
             )
 
-    async def test_achat_completion_success(self):
+    @pytest.mark.parametrize("model", ["openai-gpt5.5", "openai-gpt-5.6-sol"])
+    async def test_achat_completion_success(self, model):
         """Test: Async chat completion returns correct response."""
         mock_response = MagicMock()
         mock_response.choices[0].message.content = "Async test response"
@@ -132,7 +133,7 @@ class TestAsyncKIConnectProvider:
             mock_client.chat.completions.create = AsyncMock(return_value=mock_response)
             mock_async_openai.return_value = mock_client
 
-            provider = AsyncKIConnectProvider(llm="openai-gpt5.5", api_key="test")
+            provider = AsyncKIConnectProvider(llm=model, api_key="test")
             messages = [{"role": "user", "content": "Hello"}]
             response = await provider.achat_completion(messages)
 
@@ -141,14 +142,13 @@ class TestAsyncKIConnectProvider:
             assert kwargs["max_completion_tokens"] == provider.max_tokens
             assert "max_tokens" not in kwargs
 
-    async def test_async_temperature_is_normalized_for_openai_models(self):
+    @pytest.mark.parametrize("model", ["openai-gpt5.5", "openai-gpt-5.6-sol"])
+    async def test_async_temperature_is_normalized_for_openai_models(self, model):
         """Test: Async KI Connect OpenAI models warn and force temperature=1."""
         with patch("llm_client.providers.async_providers.AsyncOpenAI") as mock_async_openai:
             mock_async_openai.return_value = MagicMock()
 
             with pytest.warns(UserWarning, match="only supports temperature=1"):
-                provider = AsyncKIConnectProvider(
-                    llm="openai-gpt5.5", temperature=0.7, api_key="test"
-                )
+                provider = AsyncKIConnectProvider(llm=model, temperature=0.7, api_key="test")
 
             assert provider.temperature == 1
