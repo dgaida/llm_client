@@ -486,7 +486,7 @@ def test_create_kiconnect_provider():
         )
 
         assert isinstance(provider, KIConnectProvider)
-        assert provider.llm == "openai-gpt5.5"
+        assert provider.llm == "openai-gpt-5.6-sol"
 
 
 @pytest.mark.asyncio

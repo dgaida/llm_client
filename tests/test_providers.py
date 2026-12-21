@@ -1217,7 +1217,7 @@ class TestProvidersCoverageExpansion:
         from llm_client.providers.providers import KIConnectProvider
 
         # 0. Test KIConnect get_default_model (line 1232)
-        assert KIConnectProvider.get_default_model() == "openai-gpt5.5"
+        assert KIConnectProvider.get_default_model() == "openai-gpt-5.6-sol"
 
         # 1. ProviderNotAvailableError when OpenAI not installed (lines 1144-1145)
         with (

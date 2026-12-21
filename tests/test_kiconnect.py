@@ -101,7 +101,113 @@ class TestKIConnectProvider:
 
     def test_get_default_model(self):
         """Test: Default model is correct."""
-        assert KIConnectProvider.get_default_model() == "openai-gpt5.5"
+        assert KIConnectProvider.get_default_model() == "openai-gpt-5.6-sol"
+
+    def test_fallback_to_default_openai_model_when_requested_missing(self):
+        """Test: Unavailable requested model falls back to default OpenAI model."""
+        with (
+            patch("llm_client.providers.providers.OpenAI", return_value=MagicMock()),
+            patch.object(
+                KIConnectProvider,
+                "list_models",
+                return_value=[
+                    "mistralai-mistral-small-4-119b-2603",
+                    "openai-gpt5.5",
+                    "openai-gpt-5.6-sol",
+                ],
+            ),
+            pytest.warns(UserWarning, match="only supports temperature=1"),
+        ):
+            provider = KIConnectProvider(llm="nonexistent-model", temperature=0.7, api_key="test")
+
+        assert provider.llm == "openai-gpt-5.6-sol"
+        assert provider.temperature == 1
+
+    def test_fallback_to_newest_openai_model_when_default_missing(self):
+        """Test: Missing default model falls back to newest available OpenAI model."""
+        with (
+            patch("llm_client.providers.providers.OpenAI", return_value=MagicMock()),
+            patch.object(
+                KIConnectProvider,
+                "list_models",
+                return_value=[
+                    "mistralai-mistral-small-4-119b-2603",
+                    "openai-gpt-oss-120b",
+                    "openai-gpt5.4-mini",
+                    "openai-gpt5.5",
+                    "openai-gpt-5.7-sol",
+                ],
+            ),
+        ):
+            provider = KIConnectProvider(
+                llm=KIConnectProvider.get_default_model(), temperature=1, api_key="test"
+            )
+
+        assert provider.llm == "openai-gpt-5.7-sol"
+
+    def test_fallback_prefers_openai_over_first_available_and_excludes_non_chat(self):
+        """Test: Fallback ignores embedding/utility OpenAI models when chat models exist."""
+        with (
+            patch("llm_client.providers.providers.OpenAI", return_value=MagicMock()),
+            patch.object(
+                KIConnectProvider,
+                "list_models",
+                return_value=[
+                    "mistralai-mistral-small-4-119b-2603",
+                    "openai-text-embedding-3-large",
+                    "openai-gpt5.4-mini",
+                    "openai-gpt-oss-120b",
+                ],
+            ),
+        ):
+            provider = KIConnectProvider(llm="removed-model", temperature=1, api_key="test")
+
+        assert provider.llm == "openai-gpt5.4-mini"
+
+    def test_fallback_handles_only_non_openai_models(self):
+        """Test: Falls back to first available model if API lists no OpenAI models."""
+        with (
+            patch("llm_client.providers.providers.OpenAI", return_value=MagicMock()),
+            patch.object(
+                KIConnectProvider,
+                "list_models",
+                return_value=["mistralai-mistral-small-4-119b-2603", "qwen3.5-397b-a17b"],
+            ),
+        ):
+            provider = KIConnectProvider(llm="openai-gpt-5.6-sol", temperature=0.7, api_key="test")
+
+        assert provider.llm == "mistralai-mistral-small-4-119b-2603"
+        assert provider.temperature == 0.7
+
+    def test_fallback_uses_api_models_via_requests(self):
+        """Test: Fallback fetches available models from the KI Connect API."""
+        mock_response = MagicMock()
+        mock_response.status_code = 200
+        mock_response.json.return_value = {
+            "data": [
+                {"id": "qwen3.5-397b-a17b"},
+                {"id": "openai-gpt5.5"},
+                {"id": "openai-gpt-5.10"},
+            ]
+        }
+
+        with (
+            patch("llm_client.providers.providers.OpenAI") as mock_openai,
+            patch("requests.get", return_value=mock_response) as mock_get,
+        ):
+            mock_client = MagicMock()
+            mock_client.api_key = "kiconnect-test"
+            mock_openai.return_value = mock_client
+
+            provider = KIConnectProvider(
+                llm="openai-gpt-5.6-sol", temperature=1, api_key="kiconnect-test"
+            )
+
+        assert provider.llm == "openai-gpt-5.10"
+        mock_get.assert_called_once_with(
+            "https://chat.kiconnect.nrw/api/v1/models",
+            headers={"Authorization": "Bearer kiconnect-test"},
+        )
 
 
 @pytest.mark.asyncio
@@ -152,3 +258,25 @@ class TestAsyncKIConnectProvider:
                 provider = AsyncKIConnectProvider(llm=model, temperature=0.7, api_key="test")
 
             assert provider.temperature == 1
+
+    async def test_async_fallback_to_newest_openai_model_when_default_missing(self):
+        """Test: Async provider falls back to newest OpenAI model from API when default is missing."""
+        with (
+            patch("llm_client.providers.async_providers.AsyncOpenAI", return_value=MagicMock()),
+            patch.object(
+                AsyncKIConnectProvider,
+                "list_models",
+                return_value=[
+                    "qwen3.5-397b-a17b",
+                    "openai-gpt-oss-120b",
+                    "openai-gpt5.5",
+                ],
+            ),
+            pytest.warns(UserWarning, match="only supports temperature=1"),
+        ):
+            provider = AsyncKIConnectProvider(
+                llm="nonexistent-model", temperature=0.7, api_key="test"
+            )
+
+        assert provider.llm == "openai-gpt5.5"
+        assert provider.temperature == 1

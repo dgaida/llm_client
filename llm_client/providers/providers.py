@@ -1,5 +1,6 @@
 """Concrete implementations of LLM providers with streaming support."""
 
+import re
 import warnings
 from collections.abc import Iterator
 from typing import Any
@@ -1446,6 +1447,89 @@ class KIConnectProvider(BaseProvider):
             )
             self.temperature = 1
 
+    @staticmethod
+    def _openai_model_sort_key(model: str) -> tuple[Any, ...]:
+        """Build a sort key preferring the newest standard OpenAI chat model.
+
+        Args:
+            model: Model identifier returned by the KI Connect API.
+
+        Returns:
+            Tuple suitable for selecting the preferred model with ``max()``.
+        """
+        normalized = model.lower()
+        is_excluded = any(
+            token in normalized
+            for token in (
+                "embedding",
+                "embed",
+                "whisper",
+                "tts",
+                "dall-e",
+                "moderation",
+                "transcribe",
+                "audio",
+                "realtime",
+            )
+        )
+        is_oss = "gpt-oss" in normalized
+        is_lightweight = any(token in normalized for token in ("mini", "nano", "lite"))
+        is_gpt = "gpt" in normalized and not is_oss
+
+        gpt_match = re.search(r"gpt[-_]?(\d+(?:\.\d+)*)", normalized)
+        o_match = re.search(r"openai[-/]o(\d+(?:\.\d+)*)", normalized)
+        if gpt_match:
+            version = tuple(int(part) for part in gpt_match.group(1).split("."))
+        elif o_match:
+            version = tuple(int(part) for part in o_match.group(1).split("."))
+        else:
+            version = ()
+
+        padded_version = version + (0,) * (3 - len(version)) if len(version) <= 3 else version[:3]
+
+        return (
+            not is_excluded,
+            is_gpt,
+            not is_oss,
+            padded_version,
+            not is_lightweight,
+            normalized,
+        )
+
+    @classmethod
+    def _select_openai_fallback_model(cls, available_models: list[str]) -> str:
+        """Select the default or newest available OpenAI model from API models.
+
+        Args:
+            available_models: Non-empty list of model IDs returned by the API.
+
+        Returns:
+            The default model if available, otherwise the preferred OpenAI model,
+            or the first available model if no OpenAI model is listed.
+        """
+        default_model = cls.get_default_model()
+        if default_model in available_models:
+            return default_model
+
+        openai_models = [
+            model for model in available_models if model.lower().startswith(("openai-", "openai/"))
+        ]
+        if openai_models:
+            return max(openai_models, key=cls._openai_model_sort_key)
+
+        return available_models[0]
+
+    def _select_fallback_model(self, available_models: list[str]) -> str:
+        """Select an OpenAI fallback model when the requested model is unavailable.
+
+        Args:
+            available_models: Non-empty list of model IDs returned by the API.
+
+        Returns:
+            Selected fallback model ID.
+        """
+        return self._select_openai_fallback_model(available_models)
+
     def _initialize_client(self, **kwargs: Any) -> None:
         """Initialize KI Connect client using OpenAI compatibility.
 
@@ -1457,7 +1541,6 @@ class KIConnectProvider(BaseProvider):
             APIKeyNotFoundError: If API key is missing.
         """
         logger.debug("Initializing KI Connect provider")
-        self._normalize_temperature()
 
         if not self.is_available():
             logger.error("OpenAI package not available (required for KI Connect)")
@@ -1472,8 +1555,9 @@ class KIConnectProvider(BaseProvider):
             api_key=api_key,
             base_url="https://chat.kiconnect.nrw/api/v1",
         )
-        logger.info(f"KI Connect client initialized with model {self.llm}")
         self._validate_llm()
+        self._normalize_temperature()
+        logger.info(f"KI Connect client initialized with model {self.llm}")
 
     def _chat_completion_impl(self, messages: list[dict[str, str]]) -> str | None:
         """Execute chat completion with KI Connect.
@@ -1548,7 +1632,7 @@ class KIConnectProvider(BaseProvider):
         Returns:
             Default model name.
         """
-        return "openai-gpt5.5"
+        return "openai-gpt-5.6-sol"
 
     @staticmethod
     def is_available() -> bool:

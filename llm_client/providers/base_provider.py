@@ -326,8 +326,19 @@ class BaseProvider(ABC):
         """
         pass
 
+    def _select_fallback_model(self, available_models: list[str]) -> str:
+        """Select a fallback model when the requested model is unavailable.
+
+        Args:
+            available_models: Non-empty list of model IDs returned by the API.
+
+        Returns:
+            Selected fallback model ID.
+        """
+        return available_models[0]
+
     def _validate_llm(self) -> None:
-        """Validate if the current model is available and switch to default if not."""
+        """Validate if the current model is available and switch to a fallback if not."""
         try:
             available_models = self.list_models()
             if available_models and self.llm not in available_models:
@@ -338,7 +349,7 @@ class BaseProvider(ABC):
                 print(f"Verfügbare Modelle: {available_models}")
 
                 old_model = self.llm
-                self.llm = available_models[0]
+                self.llm = self._select_fallback_model(available_models)
                 logger.warning(f"Automatischer Wechsel von '{old_model}' zu '{self.llm}'.")
         except NotImplementedError:
             logger.error(

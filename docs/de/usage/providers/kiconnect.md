@@ -40,7 +40,8 @@ KI Connect bietet Zugriff auf verschiedene Modelle. Die Namen können Sie der Mo
 
 | Modell | Beschreibung |
 |-------|-------------|
-| `openai-gpt5.5` | Neuestes GPT Modell (Standard) |
+| `openai-gpt-5.6-sol` | Neuestes GPT Modell (Standard) |
+| `openai-gpt5.5` | GPT 5.5 Modell |
 | `openai-gpt5.4-mini` | Schnelles und effizientes Modell |
 | `openai-gpt-oss-120b` | Leistungsstarkes offenes Modell (Reasoning) |
 | `mistralai-mistral-small-4-119b-2603` | Mistral Small Modell |
@@ -53,7 +54,7 @@ KI Connect bietet Zugriff auf verschiedene Modelle. Die Namen können Sie der Mo
 ### Modellauswahl
 
 ```python
-# Standardmodell verwenden (openai-gpt5.5)
+# Standardmodell verwenden (openai-gpt-5.6-sol)
 client = LLMClient(api_choice="kiconnect")
 
 # Spezifisches Modell wählen

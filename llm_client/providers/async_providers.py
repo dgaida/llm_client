@@ -942,10 +942,21 @@ class AsyncKIConnectProvider(BaseProvider, AsyncProviderMixin):
             )
             self.temperature = 1
 
+    def _select_fallback_model(self, available_models: list[str]) -> str:
+        """Select an OpenAI fallback model when the requested model is unavailable.
+
+        Args:
+            available_models: Non-empty list of model IDs returned by the API.
+
+        Returns:
+            Selected fallback model ID.
+        """
+        from .providers import KIConnectProvider
+
+        return KIConnectProvider._select_openai_fallback_model(available_models)
+
     def _initialize_client(self, **kwargs: Any) -> None:
         """Initialize async KI Connect client using OpenAI compatibility."""
-        self._normalize_temperature()
-
         if not self.is_available():
             raise ProviderNotAvailableError("kiconnect", "openai")
 
@@ -958,6 +969,7 @@ class AsyncKIConnectProvider(BaseProvider, AsyncProviderMixin):
             base_url="https://chat.kiconnect.nrw/api/v1",
         )
         self._validate_llm()
+        self._normalize_temperature()
 
     def _chat_completion_impl(self, messages: list[dict[str, str]]) -> str:
         """Sync method raises error - use async version."""
@@ -1009,7 +1021,7 @@ class AsyncKIConnectProvider(BaseProvider, AsyncProviderMixin):
     @staticmethod
     def get_default_model() -> str:
         """Get default KI Connect model."""
-        return "openai-gpt5.5"
+        return "openai-gpt-5.6-sol"
 
     @staticmethod
     def is_available() -> bool:

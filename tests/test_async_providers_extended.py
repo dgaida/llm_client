@@ -848,7 +848,7 @@ class TestAsyncProvidersCoverageExpansion:
         """Test: AsyncKIConnectProvider.get_default_model() returns correct default model."""
         from llm_client.providers.async_providers import AsyncKIConnectProvider
 
-        assert AsyncKIConnectProvider.get_default_model() == "openai-gpt5.5"
+        assert AsyncKIConnectProvider.get_default_model() == "openai-gpt-5.6-sol"
 
     async def test_async_groq_fallback_retry(self):
         """Test: AsyncGroqProvider fallback retry logic when rate limit is exceeded."""
